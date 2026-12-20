@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>60 Năm Thanh Tra Công An Nhân Dân (28/5/1967 – 28/5/2027) | Cổng Thông Tin & Triển Lãm Số</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        cream: '#faf8f5',
+                        obsidian: '#0f172a',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1c1917; }
+        ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+        /* Hiệu ứng kính mờ cho Navbar */
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.3);
+        }
+
+        /* Hiệu ứng đổ bóng ánh vàng nhẹ cho thẻ */
+        .gold-glow:hover {
+            box-shadow: 0 12px 30px -10px rgba(217, 119, 6, 0.35);
+            transform: translateY(-4px);
+        }
+
+        /* Họa tiết quay chậm cho Trống đồng */
+        @keyframes slowSpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .dong-son-bg {
+            animation: slowSpin 160s linear infinite;
+        }
+
+        /* Cỡ chữ động cho vùng bài đọc */
+        #article-content {
+            font-size: var(--reader-font-size, 16px);
+            line-height: 1.8;
+            transition: font-size 0.2s ease;
+        }
+
+        /* Hiệu ứng node trong sơ đồ phối hợp */
+        .diagram-node {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .diagram-node:hover, .diagram-node.active {
+            transform: scale(1.04);
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+        }
+
+        /* Khung ảnh có thể bấm phóng to Lightbox */
+        .zoomable-fig img {
+            cursor: zoom-in;
+            transition: transform 0.35s ease;
+        }
+        .zoomable-fig:hover img {
+            transform: scale(1.025);
+        }
+
+        /* Active TOC link */
+        .toc-link.active {
+            color: #991b1b;
+            font-weight: 600;
+            border-left-color: #d97706;
+            background: rgba(217, 119, 6, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-gold-400 selection:text-royal-950">
+
+    <!-- Thanh tiến trình đọc (Reading Progress Bar) -->
+    <div id="progress-container" class="fixed top-0 left-0 w-full h-1.5 z-[60] bg-transparent">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-gold-600 via-gold-400 to-yellow-200 w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (Sticky Navbar) -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo 60 năm -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-royal-800 to-royal-950 border-2 border-gold-400 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+                        <span class="font-serif font-bold text-gold-400 text-lg md:text-xl leading-none">60</span>
+                    </div>
+                    <div class="hidden sm:block leading-tight">
+                        <p class="text-gold-400 font-serif font-bold text-sm md:text-base tracking-wide">THANH TRA CAND</p>
+                        <p class="text-stone-300 text-xs">1967 – 2027 • Triển lãm số</p>
+                    </div>
+                </a>
+
+                <!-- Menu điều hướng chính (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-stone-200">
+                    <a href="#timeline" class="hover:text-gold-400 transition">Hành trình 60 năm</a>
+                    <a href="#article" class="hover:text-gold-400 transition">Bài dự thi Câu 3</a>
+                    <a href="#compare" class="hover:text-gold-400 transition">Trước &amp; Sau 2025</a>
+                    <a href="#diagram" class="hover:text-gold-400 transition">Sơ đồ phối hợp</a>
+                    <a href="#scenario" class="hover:text-gold-400 transition">Nhập vai</a>
+                    <a href="#library" class="hover:text-gold-400 transition">Thư viện số</a>
+                    <a href="#quiz" class="hover:text-gold-400 transition">Mini-Quiz</a>
+                </nav>
+
+                <!-- Điều khiển cỡ chữ (A-/A+) & Menu Mobile -->
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center bg-stone-800/80 border border-gold-600/40 rounded-lg p-1 text-xs font-semibold text-gold-300" title="Điều chỉnh cỡ chữ bài đọc">
+                        <button id="font-dec" class="px-2 py-1 hover:bg-royal-900 rounded transition" aria-label="Giảm cỡ chữ">A-</button>
+                        <span class="w-px h-4 bg-stone-600 mx-0.5"></span>
+                        <button id="font-inc" class="px-2 py-1 hover:bg-royal-900 rounded transition" aria-label="Tăng cỡ chữ">A+</button>
+                    </div>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-gold-400 hover:bg-stone-800 transition" aria-label="Mở menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian/95 border-b border-gold-600/30 px-4 pt-2 pb-4 space-y-2 text-sm text-stone-200">
+            <a href="#timeline" class="block py-2 hover:text-gold-400 border-b border-stone-800">Hành trình 60 năm</a>
+            <a href="#article" class="block py-2 hover:text-gold-400 border-b border-stone-800">Bài dự thi Câu 3</a>
+            <a href="#compare" class="block py-2 hover:text-gold-400 border-b border-stone-800">So sánh Trước &amp; Sau 2025</a>
+            <a href="#diagram" class="block py-2 hover:text-gold-400 border-b border-stone-800">Sơ đồ phối hợp</a>
+            <a href="#roadmap" class="block py-2 hover:text-gold-400 border-b border-stone-800">Lộ trình 2026–2030</a>
+            <a href="#scenario" class="block py-2 hover:text-gold-400 border-b border-stone-800">Nhập vai Thanh tra viên</a>
+            <a href="#library" class="block py-2 hover:text-gold-400 border-b border-stone-800">Thư viện số</a>
+            <a href="#quiz" class="block py-2 hover:text-gold-400">Mini-Quiz &amp; Huy hiệu</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (Nền tối sang trọng + họa tiết trống đồng mờ) -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-obsidian via-[#1a0b0b] to-royal-950 text-white pt-20">
+        <!-- SVG nền mờ hoa văn Trống đồng Đông Sơn -->
+        <svg class="dong-son-bg absolute top-1/2 left-1/2 w-[780px] h-[780px] md:w-[1100px] md:h-[1100px] opacity-[0.07] pointer-events-none text-gold-400" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
+            <circle cx="100" cy="100" r="95" stroke-dasharray="2 2"/>
+            <circle cx="100" cy="100" r="88"/>
+            <circle cx="100" cy="100" r="76" stroke-dasharray="4 2"/>
+            <circle cx="100" cy="100" r="64"/>
+            <circle cx="100" cy="100" r="46" stroke-dasharray="1.5 1.5"/>
+            <circle cx="100" cy="100" r="28"/>
+            <path d="M100 72 L104 92 L124 88 L108 100 L124 112 L104 108 L100 128 L96 108 L76 112 L92 100 L76 88 L96 92 Z" fill="currentColor" opacity="0.5"/>
+            <circle cx="100" cy="100" r="82" stroke-dasharray="1 4"/>
+            <circle cx="100" cy="100" r="55" stroke-dasharray="3 3"/>
+            <circle cx="100" cy="100" r="36" stroke-dasharray="1 3"/>
+        </svg>
+
+        <!-- Ánh sáng trang trí -->
+        <div class="absolute top-1/4 -left-24 w-80 h-80 bg-royal-800/40 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-24 w-80 h-80 bg-gold-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-12">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
+                <i class="fa-solid fa-award"></i>
+                Cuộc thi viết tìm hiểu truyền thống • Kế hoạch số 9597/KH-T02-CT
+            </div>
+
+            <!-- Tiêu đề lớn -->
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.15] mb-4">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500">60 Năm</span>
+                <span class="block text-white mt-1">Thanh Tra Công An Nhân Dân</span>
+            </h1>
+
+            <p class="text-gold-300/90 font-serif italic text-lg sm:text-xl md:text-2xl tracking-wide mb-8">
+                (28/5/1967 – 28/5/2027)
+            </p>
+
+            <!-- Trích dẫn Bác Hồ -->
+            <div class="max-w-2xl mx-auto mb-9 p-5 sm:p-6 rounded-2xl bg-white/5 border border-gold-400/30 backdrop-blur-sm relative">
+                <i class="fa-solid fa-quote-left text-2xl text-gold-400/60 absolute -top-3.5 left-6 bg-royal-950 px-2 rounded"></i>
+                <p class="font-serif italic text-lg sm:text-xl text-stone-100 leading-relaxed">
+                    “Thanh tra là tai mắt của trên, là người bạn của dưới.”
+                </p>
+                <p class="text-gold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mt-3">— Tư tưởng Hồ Chí Minh —</p>
+            </div>
+
+            <!-- Nút CTA & Nghe tóm tắt Câu 3 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <a href="#article" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-royal-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-600/30 hover:from-gold-400 hover:to-gold-500 transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-book-open"></i>
+                    Đọc bài dự thi Câu 3
+                </a>
+                <a href="#library" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-gold-400/40 font-semibold text-sm sm:text-base backdrop-blur-sm transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-layer-group text-gold-400"></i>
+                    Mở Thư viện số
+                </a>
+            </div>
+
+            <!-- Trình nghe tóm tắt bằng giọng đọc AI tiếng Việt (Web Speech API) -->
+            <div class="max-w-xl mx-auto mb-12 p-3.5 sm:p-4 rounded-2xl bg-black/45 border border-gold-500/40 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3 text-left">
+                    <div id="audio-pulse" class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-400/60 flex items-center justify-center text-gold-300 shrink-0">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-gold-400">Audio Storytelling</p>
+                        <p id="tts-status" class="text-xs text-stone-300">Nghe tóm tắt Câu 3 (Giọng đọc AI tiếng Việt)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="tts-play" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-royal-950 font-bold text-xs inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-play"></i> Nghe tóm tắt Câu 3
+                    </button>
+                    <button id="tts-pause" class="hidden px-3 py-2 rounded-lg bg-stone-700 hover:bg-stone-600 text-white font-semibold text-xs inline-flex items-center gap-1 transition">
+                        <i class="fa-solid fa-pause"></i> Dừng tạm
+                    </button>
+                    <button id="tts-stop" class="hidden px-3 py-2 rounded-lg bg-royal-800 hover:bg-royal-700 text-white font-semibold text-xs inline-flex items-center gap-1 transition">
+                        <i class="fa-solid fa-stop"></i> Dừng
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bộ đếm số liệu động -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-white/10">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 counter" data-target="60">0</div>
+                    <p class="text-xs sm:text-sm text-stone-300 mt-1">Năm truyền thống</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 counter" data-target="3">0</div>
+                    <p class="text-xs sm:text-sm text-stone-300 mt-1">Câu hỏi trọng tâm</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 counter" data-target="7">0</div>
+                    <p class="text-xs sm:text-sm text-stone-300 mt-1">Khung ảnh minh họa</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gold-400 pt-1">2026–2030</div>
+                    <p class="text-xs sm:text-sm text-stone-300 mt-1">Lộ trình đột phá</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DÒNG THỜI GIAN LỊCH SỬ (1967 – 2027) & 2 ẢNH MINH HỌA -->
+    <section id="timeline" class="bg-obsidian text-white py-20 px-4 sm:px-6 border-t border-gold-600/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <p class="text-gold-400 text-xs font-bold uppercase tracking-widest mb-2">Dòng thời gian tương tác</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Hành Trình 60 Năm Xây Dựng &amp; Trưởng Thành</h2>
+                <p class="text-stone-400 mt-3 text-sm sm:text-base">Chọn từng mốc lịch sử bên dưới để xem những dấu ấn quan trọng trong quá trình phát triển của lực lượng Thanh tra CAND.</p>
+            </div>
+
+            <!-- Nút chọn mốc thời gian -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="timeline-buttons">
+                <button data-index="0" class="timeline-btn active px-5 py-2.5 rounded-full text-sm font-semibold border transition bg-gold-500 text-royal-950 border-gold-400 shadow-lg">28/5/1967</button>
+                <button data-index="1" class="timeline-btn px-5 py-2.5 rounded-full text-sm font-semibold border transition bg-stone-800/80 text-stone-300 border-stone-700 hover:border-gold-400">Các thời kỳ phát triển</button>
+                <button data-index="2" class="timeline-btn px-5 py-2.5 rounded-full text-sm font-semibold border transition bg-stone-800/80 text-stone-300 border-stone-700 hover:border-gold-400">2022 – 2024</button>
+                <button data-index="3" class="timeline-btn px-5 py-2.5 rounded-full text-sm font-semibold border transition bg-stone-800/80 text-stone-300 border-stone-700 hover:border-gold-400">Năm 2025</button>
+                <button data-index="4" class="timeline-btn px-5 py-2.5 rounded-full text-sm font-semibold border transition bg-stone-800/80 text-stone-300 border-stone-700 hover:border-gold-400">2026 – 2027</button>
+            </div>
+
+            <!-- Khung hiển thị nội dung mốc -->
+            <div id="timeline-display" class="max-w-4xl mx-auto p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-stone-900 to-royal-950/60 border border-gold-500/30 shadow-2xl mb-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-gold-500/15 border border-gold-400/50 flex items-center justify-center text-gold-400 text-2xl">
+                        <i id="tl-icon" class="fa-solid fa-flag"></i>
+                    </div>
+                    <div>
+                        <span id="tl-year" class="inline-block text-xs font-bold uppercase tracking-wider text-gold-400 bg-gold-400/10 px-3 py-1 rounded-full mb-2">Mốc son lịch sử • 28/5/1967</span>
+                        <h3 id="tl-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">Thành lập Ban Thanh tra Bộ Công an</h3>
+                        <p id="tl-desc" class="text-stone-300 leading-relaxed text-sm sm:text-base">
+                            Ngày 28/5/1967 đánh dấu sự ra đời của Ban Thanh tra Bộ Công an – tiền thân của lực lượng Thanh tra CAND ngày nay. Quán triệt sâu sắc tư tưởng Hồ Chí Minh: “Thanh tra là tai mắt của trên, là người bạn của dưới”, lực lượng từng bước khẳng định vị trí trong công tác bảo vệ an ninh, trật tự.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 Khung ảnh minh họa cho phần Lịch sử 60 năm -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <figure class="zoomable-fig bg-stone-900/90 border border-gold-500/30 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-hidden aspect-video bg-royal-950">
+                        <img
+                            src="images/bieu-trung-60-nam.jpg"
+                            alt="Biểu trưng kỷ niệm 60 năm Ngày truyền thống lực lượng Thanh tra Công an nhân dân"
+                            class="w-full h-full object-cover"
+                            data-caption="Biểu trưng kỷ niệm Ngày truyền thống lực lượng Thanh tra CAND (28/5/1967 – 28/5/2027)"
+                            data-source="Nguồn: congan.gialai.gov.vn"
+                            onerror="applySvgFallback(this, 'Biểu trưng 60 năm Thanh tra CAND', 'congan.gialai.gov.vn', 'badge')"
+                        >
+                    </div>
+                    <figcaption class="p-4 text-xs sm:text-sm text-stone-300 border-t border-white/10">
+                        <p class="font-semibold text-gold-300 mb-1">Biểu trưng kỷ niệm Ngày truyền thống Thanh tra CAND</p>
+                        <p class="text-stone-400 text-xs">Nguồn dẫn: <span class="italic">congan.gialai.gov.vn</span> • Bấm vào ảnh để phóng to</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="zoomable-fig bg-stone-900/90 border border-gold-500/30 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-hidden aspect-video bg-royal-950">
+                        <img
+                            src="images/duyet-doi-ngu.jpg"
+                            alt="Đội hình cán bộ, chiến sĩ Công an nhân dân duyệt đội ngũ chính quy, tinh nhuệ"
+                            class="w-full h-full object-cover"
+                            data-caption="Lực lượng Công an nhân dân thật sự trong sạch, vững mạnh, chính quy, tinh nhuệ, hiện đại"
+                            data-source="Nguồn: luatvietnam.vn"
+                            onerror="applySvgFallback(this, 'Duyệt đội ngũ lực lượng CAND chính quy', 'luatvietnam.vn', 'shield')"
+                        >
+                    </div>
+                    <figcaption class="p-4 text-xs sm:text-sm text-stone-300 border-t border-white/10">
+                        <p class="font-semibold text-gold-300 mb-1">Xây dựng lực lượng CAND chính quy, tinh nhuệ, hiện đại</p>
+                        <p class="text-stone-400 text-xs">Nguồn dẫn: <span class="italic">luatvietnam.vn</span> • Bấm vào ảnh để phóng to</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KHU VỰC BÀI DỰ THI CÂU 3 (30 ĐIỂM) -->
+    <section id="article" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="max-w-4xl mb-12 border-b-2 border-royal-900/15 pb-6">
+                <span class="inline-block px-3 py-1 rounded-md bg-royal-900 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Bài dự thi • Câu 3 (30 điểm)</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-royal-950 leading-snug">
+                    Từ thực tiễn công tác đồng chí có đề xuất và kiến nghị gì để phát huy vai trò của công tác thanh tra CAND trong giai đoạn hiện nay?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <!-- Mục lục động bên trái (Sticky TOC) -->
+                <aside class="lg:col-span-3">
+                    <div class="lg:sticky lg:top-24 bg-white rounded-2xl p-5 shadow-sm border border-stone-200">
+                        <h3 class="font-serif font-bold text-royal-900 text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-list-ul text-gold-600"></i>
+                            Mục lục bài viết
+                        </h3>
+                        <nav class="space-y-1 text-sm border-l-2 border-stone-200 pl-0" id="toc-nav">
+                            <a href="#sec-intro" class="toc-link block pl-3 py-1.5 -ml-[2px] border-l-2 border-transparent text-stone-600 hover:text-royal-900 transition">Mở đầu</a>
+                            <a href="#sec-3-1" class="toc-link block pl-3 py-1.5 -ml-[2px] border-l-2 border-transparent text-stone-600 hover:text-royal-900 transition">3.1. Thực tiễn công tác</a>
+                            <a href="#sec-3-1-1" class="toc-link block pl-6 py-1 -ml-[2px] border-l-2 border-transparent text-xs text-stone-500 hover:text-royal-900 transition">• 4 Thẻ bối cảnh mới</a>
+                            <a href="#sec-3-1-2" class="toc-link block pl-6 py-1 -ml-[2px] border-l-2 border-transparent text-xs text-stone-500 hover:text-royal-900 transition">• Kết quả &amp; 3 Ảnh thực tế</a>
+                            <a href="#compare" class="toc-link block pl-6 py-1 -ml-[2px] border-l-2 border-transparent text-xs text-stone-500 hover:text-royal-900 transition">• Trước &amp; Sau 2025</a>
+                            <a href="#sec-3-2" class="toc-link block pl-3 py-1.5 -ml-[2px] border-l-2 border-transparent text-stone-600 hover:text-royal-900 transition">3.2. Đề xuất &amp; Kiến nghị</a>
+                            <a href="#diagram" class="toc-link block pl-6 py-1 -ml-[2px] border-l-2 border-transparent text-xs text-stone-500 hover:text-royal-900 transition">• Sơ đồ phối hợp</a>
+                            <a href="#roadmap" class="toc-link block pl-6 py-1 -ml-[2px] border-l-2 border-transparent text-xs text-stone-500 hover:text-royal-900 transition">• Lộ trình 2026–2030</a>
+                            <a href="#sec-3-3" class="toc-link block pl-3 py-1.5 -ml-[2px] border-l-2 border-transparent text-stone-600 hover:text-royal-900 transition">3.3. Liên hệ bản thân</a>
+                            <a href="#sec-conclusion" class="toc-link block pl-3 py-1.5 -ml-[2px] border-l-2 border-transparent text-stone-600 hover:text-royal-900 transition">Kết luận</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Nội dung bài đọc bên phải -->
+                <article class="lg:col-span-9 space-y-12" id="article-content">
+
+                    <!-- MỞ ĐẦU -->
+                    <div id="sec-intro" class="scroll-mt-24 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-200">
+                        <h3 class="font-serif text-2xl font-bold text-royal-900 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-7 bg-gold-500 rounded-full inline-block"></span>
+                            Mở đầu
+                        </h3>
+                        <p class="mb-4 text-stone-700 text-justify">
+                            Trong quá trình xây dựng và hoàn thiện Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam, công tác thanh tra giữ vai trò quan trọng trong kiểm soát việc thực thi quyền lực nhà nước, bảo đảm việc chấp hành Hiến pháp, pháp luật, giữ vững kỷ luật, kỷ cương hành chính và bảo vệ quyền, lợi ích hợp pháp của Nhà nước, tổ chức, cá nhân. Đối với lực lượng Công an nhân dân (CAND), công tác thanh tra vừa là công cụ phục vụ lãnh đạo, chỉ huy, vừa là phương thức phát hiện, phòng ngừa, ngăn chặn và xử lý vi phạm.
+                        </p>
+                        <p class="text-stone-700 text-justify">
+                            Hướng tới kỷ niệm <strong>60 năm Ngày truyền thống lực lượng Thanh tra CAND (28/5/1967 – 28/5/2027)</strong>, trước yêu cầu triển khai Nghị quyết số 12-NQ/TW, mô hình Công an địa phương hai cấp theo tinh thần Nghị quyết số 18-NQ/TW, chuyển đổi số quốc gia và hệ thống pháp lý mới gồm Luật Thanh tra số 84/2025/QH15, Nghị định số 216/2025/NĐ-CP và Nghị định số 273/2025/NĐ-CP, việc đề xuất các giải pháp phát huy vai trò công tác thanh tra có ý nghĩa thiết thực cả về lý luận và thực tiễn.
+                        </p>
+                    </div>
+
+                    <!-- 3.1.1: 4 THẺ BỐI CẢNH MỚI -->
+                    <div id="sec-3-1" class="scroll-mt-24 space-y-8">
+                        <div id="sec-3-1-1" class="scroll-mt-24">
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-royal-900 mb-3">3.1. Thực tiễn công tác thanh tra CAND trong giai đoạn hiện nay</h3>
+                            <h4 class="font-serif text-xl font-bold text-stone-800 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-gold-600"></i>
+                                3.1.1. Bối cảnh mới &amp; Yêu cầu khách quan (Bấm vào từng thẻ để mở rộng)
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="context-card cursor-pointer bg-white border border-stone-200 hover:border-gold-500 rounded-2xl p-5 shadow-sm gold-glow transition">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-royal-900/10 text-royal-900 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-shield-halved"></i>
+                                            </div>
+                                            <h5 class="font-bold text-royal-950 leading-snug">Kiểm soát quyền lực</h5>
+                                        </div>
+                                        <i class="fa-solid fa-chevron-down text-stone-400 shrink-0 transition-transform card-arrow"></i>
+                                    </div>
+                                    <div class="card-body hidden mt-3 pt-3 border-t border-stone-100 text-sm text-stone-600 space-y-2">
+                                        <p>Quán triệt <strong>Quy định số 131-QĐ/TW (27/10/2023)</strong> và <strong>Quy định số 144-QĐ/TW (09/5/2024)</strong> của Bộ Chính trị.</p>
+                                        <p>Chuyển mạnh từ phát hiện, xử lý sang chủ động phòng ngừa, cảnh báo sớm tại các lĩnh vực nhạy cảm như công tác cán bộ, tài chính, tài sản công, đầu tư xây dựng, đấu thầu.</p>
+                                    </div>
+                                </div>
+
+                                <div class="context-card cursor-pointer bg-white border border-stone-200 hover:border-gold-500 rounded-2xl p-5 shadow-sm gold-glow transition">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-sitemap"></i>
+                                            </div>
+                                            <h5 class="font-bold text-royal-950 leading-snug">Tinh gọn bộ máy 2 cấp</h5>
+                                        </div>
+                                        <i class="fa-solid fa-chevron-down text-stone-400 shrink-0 transition-transform card-arrow"></i>
+                                    </div>
+                                    <div class="card-body hidden mt-3 pt-3 border-t border-stone-100 text-sm text-stone-600 space-y-2">
+                                        <p>Triển khai mô hình Công an địa phương hai cấp (không tổ chức Công an cấp huyện) bảo đảm không tạo khoảng trống kiểm tra, giám sát.</p>
+                                        <p>Theo <strong>Điều 6 Nghị định 273/2025/NĐ-CP</strong>, hệ thống chuyên trách gồm Thanh tra Bộ Công an, Thanh tra Công an tỉnh/thành phố và một số đơn vị trực thuộc Bộ.</p>
+                                    </div>
+                                </div>
+
+                                <div class="context-card cursor-pointer bg-white border border-stone-200 hover:border-gold-500 rounded-2xl p-5 shadow-sm gold-glow transition">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-royal-900/10 text-royal-900 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-microchip"></i>
+                                            </div>
+                                            <h5 class="font-bold text-royal-950 leading-snug">Chuyển đổi số</h5>
+                                        </div>
+                                        <i class="fa-solid fa-chevron-down text-stone-400 shrink-0 transition-transform card-arrow"></i>
+                                    </div>
+                                    <div class="card-body hidden mt-3 pt-3 border-t border-stone-100 text-sm text-stone-600 space-y-2">
+                                        <p><strong>Khoản 2 Điều 19 Luật Thanh tra 84/2025/QH15</strong> quy định hình thức thanh tra trực tiếp, trực tuyến, từ xa dựa trên dữ liệu điện tử.</p>
+                                        <p><strong>Điều 60</strong> yêu cầu xây dựng Cơ sở dữ liệu phục vụ công tác thanh tra, kết nối an toàn và bảo mật thông tin.</p>
+                                    </div>
+                                </div>
+
+                                <div class="context-card cursor-pointer bg-white border border-stone-200 hover:border-gold-500 rounded-2xl p-5 shadow-sm gold-glow transition">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-users"></i>
+                                            </div>
+                                            <h5 class="font-bold text-royal-950 leading-snug">Bảo vệ quyền con người</h5>
+                                        </div>
+                                        <i class="fa-solid fa-chevron-down text-stone-400 shrink-0 transition-transform card-arrow"></i>
+                                    </div>
+                                    <div class="card-body hidden mt-3 pt-3 border-t border-stone-100 text-sm text-stone-600 space-y-2">
+                                        <p>Kiểm soát chặt các lĩnh vực gắn liền người dân: PCCC &amp; CNCH, ngành nghề kinh doanh có điều kiện, xuất nhập cảnh, giao thông, thi hành án.</p>
+                                        <p>Bảo vệ quyền, lợi ích hợp pháp của công dân đồng thời bảo vệ cán bộ làm đúng quy định pháp luật.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3.1.2: KẾT QUẢ NỔI BẬT + 3 KHUNG ẢNH THỰC TẾ -->
+                        <div id="sec-3-1-2" class="scroll-mt-24 space-y-6">
+                            <h4 class="font-serif text-xl font-bold text-stone-800 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-gold-600"></i>
+                                3.1.2. Những kết quả nổi bật &amp; Hình ảnh minh họa thực tế
+                            </h4>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-br from-royal-950 to-royal-900 text-white p-5 rounded-2xl border border-gold-500/30 shadow-md">
+                                    <span class="text-gold-400 font-serif font-bold text-lg">01. Thanh tra hành chính &amp; chuyên ngành</span>
+                                    <p class="text-stone-200 text-sm mt-2">Tập trung lĩnh vực nhạy cảm, PCCC, quản lý nghiệp vụ, tài chính, đầu tư. Chấn chỉnh kịp thời vi phạm và nâng cao kỷ luật nội bộ.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+                                    <span class="text-royal-900 font-serif font-bold text-lg">02. Tiếp công dân &amp; Giải quyết KNTC</span>
+                                    <p class="text-stone-600 text-sm mt-2">Chuẩn hóa quy trình xử lý đơn thư, tăng cường đối thoại của Thủ trưởng. Giảm khiếu nại vượt cấp, giữ ổn định từ cơ sở.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+                                    <span class="text-royal-900 font-serif font-bold text-lg">03. Phòng, chống tham nhũng, tiêu cực</span>
+                                    <p class="text-stone-600 text-sm mt-2">Kiểm soát tài sản thu nhập, theo dõi đôn đốc kết luận thanh tra theo <strong>Thông tư 106/2025/TT-BCA</strong>, phòng ngừa vi phạm từ sớm.</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-stone-900 to-obsidian text-white p-5 rounded-2xl border border-gold-500/30 shadow-md">
+                                    <span class="text-gold-400 font-serif font-bold text-lg">04. Xây dựng lực lượng &amp; Số hóa</span>
+                                    <p class="text-stone-200 text-sm mt-2">Kiện toàn bộ máy tinh gọn, chuẩn hóa tiêu chuẩn thanh tra viên, quản lý nhật ký đoàn thanh tra và từng bước số hóa hồ sơ.</p>
+                                </div>
+                            </div>
+
+                            <!-- 3 Khung ảnh thực tế Mục 3.1.2 -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                <figure class="zoomable-fig bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
+                                    <div class="overflow-hidden aspect-video bg-royal-950">
+                                        <img
+                                            src="images/kiem-tra-ho-so.jpg"
+                                            alt="Hoạt động kiểm tra, rà soát hồ sơ công tác của lực lượng CAND"
+                                            class="w-full h-full object-cover"
+                                            data-caption="Hoạt động kiểm tra, rà soát hồ sơ công tác nghiệp vụ"
+                                            data-source="Nguồn: baochinhphu.vn"
+                                            onerror="applySvgFallback(this, 'Kiểm tra, rà soát hồ sơ công tác', 'baochinhphu.vn', 'doc')"
+                                        >
+                                    </div>
+                                    <figcaption class="p-3.5 text-xs">
+                                        <p class="font-bold text-royal-900 mb-0.5">Kiểm tra, rà soát hồ sơ công tác</p>
+                                        <p class="text-stone-500 italic">Nguồn: baochinhphu.vn</p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="zoomable-fig bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
+                                    <div class="overflow-hidden aspect-video bg-royal-950">
+                                        <img
+                                            src="images/tiep-cong-dan.jpg"
+                                            alt="Công tác tiếp công dân của lực lượng Thanh tra CAND"
+                                            class="w-full h-full object-cover"
+                                            data-caption="Công tác tiếp công dân, giải quyết khiếu nại, tố cáo"
+                                            data-source="Nguồn: thanhtra.com.vn"
+                                            onerror="applySvgFallback(this, 'Công tác tiếp công dân CAND', 'thanhtra.com.vn', 'users')"
+                                        >
+                                    </div>
+                                    <figcaption class="p-3.5 text-xs">
+                                        <p class="font-bold text-royal-900 mb-0.5">Công tác tiếp công dân &amp; giải quyết KNTC</p>
+                                        <p class="text-stone-500 italic">Nguồn: thanhtra.com.vn</p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="zoomable-fig bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
+                                    <div class="overflow-hidden aspect-video bg-royal-950">
+                                        <img
+                                            src="images/hoi-nghi-tong-ket.jpg"
+                                            alt="Hội nghị tổng kết công tác Thanh tra CAND"
+                                            class="w-full h-full object-cover"
+                                            data-caption="Hội nghị tổng kết công tác Thanh tra CAND và tập huấn nghiệp vụ"
+                                            data-source="Nguồn: daibieunhandan.vn"
+                                            onerror="applySvgFallback(this, 'Hội nghị tổng kết Thanh tra CAND', 'daibieunhandan.vn', 'award')"
+                                        >
+                                    </div>
+                                    <figcaption class="p-3.5 text-xs">
+                                        <p class="font-bold text-royal-900 mb-0.5">Hội nghị tổng kết &amp; tập huấn nghiệp vụ</p>
+                                        <p class="text-stone-500 italic">Nguồn: daibieunhandan.vn</p>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- THANH TRƯỢT SO SÁNH TRƯỚC & SAU 2025 (Before / After Slider) -->
+    <section id="compare" class="py-20 px-4 sm:px-6 bg-gradient-to-b from-obsidian to-[#180c0c] text-white border-t border-gold-600/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Tương tác trực quan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Đối Chiếu Trước &amp; Sau Năm 2025</h2>
+                <p class="text-stone-400 mt-3 text-sm sm:text-base">Kéo thanh trượt sang trái hoặc phải để so sánh giữa mô hình thanh tra cũ (có cấp huyện, hồ sơ giấy) và mô hình mới theo Luật Thanh tra số 84/2025/QH15 &amp; Công an địa phương 2 cấp.</p>
+            </div>
+
+            <div class="relative rounded-3xl overflow-hidden border-2 border-gold-500/40 shadow-2xl select-none h-[420px] sm:h-[360px]" id="compare-container">
+                <!-- Lớp SAU 2025 -->
+                <div class="absolute inset-0 bg-gradient-to-br from-royal-950 via-royal-900 to-obsidian p-6 sm:p-10 flex flex-col justify-center">
+                    <div class="max-w-md ml-auto text-right">
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold-400 text-royal-950 text-xs font-bold uppercase tracking-wider mb-3">MÔ HÌNH MỚI (TỪ 2025)</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-gold-300 mb-4">Tinh gọn • Số hóa • Từ xa</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-stone-100">
+                            <li><strong>Bộ máy 2 cấp:</strong> Không tổ chức Công an cấp huyện; tinh gọn đầu mối theo <em>Điều 6 NĐ 273/2025/NĐ-CP</em>.</li>
+                            <li><strong>Thanh tra trực tuyến:</strong> Dựa trên dữ liệu điện tử (<em>khoản 2 Điều 19 Luật Thanh tra 84/2025/QH15</em>).</li>
+                            <li><strong>Chủ động phòng ngừa:</strong> Cảnh báo sớm; siết chặt đôn đốc kết luận theo <em>Thông tư 106/2025/TT-BCA</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Lớp TRƯỚC 2025 -->
+                <div id="compare-before" class="absolute inset-0 bg-gradient-to-br from-stone-800 via-stone-900 to-obsidian p-6 sm:p-10 flex flex-col justify-center" style="clip-path: inset(0 50% 0 0);">
+                    <div class="max-w-md mr-auto text-left">
+                        <span class="inline-block px-3 py-1 rounded-full bg-stone-600 text-stone-100 text-xs font-bold uppercase tracking-wider mb-3">MÔ HÌNH CŨ (TRƯỚC 2025)</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-200 mb-4">Phân tầng • Hồ sơ giấy • Xử lý sau</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-stone-300">
+                            <li><strong>Cấp trung gian:</strong> Tổ chức phân tầng từ Bộ, tỉnh đến Công an cấp huyện.</li>
+                            <li><strong>Phương thức thủ công:</strong> Chủ yếu dựa vào báo cáo, hồ sơ giấy và kiểm tra trực tiếp tại đơn vị.</li>
+                            <li><strong>Liên thông hạn chế:</strong> Thiên về phát hiện và xử lý sau khi vi phạm đã xảy ra.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Thanh kéo -->
+                <div id="compare-handle" class="absolute top-0 bottom-0 w-1 bg-gold-400 shadow-[0_0_20px_rgba(251,191,36,0.8)] pointer-events-none z-20" style="left: 50%;">
+                    <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-gold-400 border-4 border-royal-950 text-royal-950 flex items-center justify-center shadow-xl">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                    </div>
+                </div>
+
+                <input id="compare-slider" type="range" min="0" max="100" value="50" aria-label="Thanh trượt so sánh trước và sau 2025" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.2: ĐỀ XUẤT, KIẾN NGHỊ + SƠ ĐỒ PHỐI HỢP + 2 ẢNH -->
+    <section id="sec-3-2" class="py-20 px-4 sm:px-6 bg-cream border-t border-stone-200">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto">
+                <p class="text-royal-800 text-xs font-bold uppercase tracking-widest mb-2">Mục 3.2</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-royal-950">Hệ Thống Đề Xuất &amp; Kiến Nghị</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base">Triển khai đồng bộ 4 nhóm giải pháp nhằm phát huy vai trò của công tác thanh tra CAND trong giai đoạn mới.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <p class="font-serif font-bold text-lg text-royal-900 mb-1">1. Hoàn thiện thể chế &amp; Phối hợp</p>
+                    <p class="text-stone-600">Cụ thể hóa Luật Thanh tra 84/2025/QH15, NĐ 216 &amp; 273/2025/NĐ-CP; hoàn thiện quy chế phối hợp với cơ quan kiểm tra Đảng, Kiểm toán, VKS, Tòa án.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <p class="font-serif font-bold text-lg text-royal-900 mb-1">2. Kiện toàn bộ máy &amp; Chuẩn hóa cán bộ</p>
+                    <p class="text-stone-600">Tinh gọn, không gián đoạn nhiệm vụ ở mô hình 2 cấp; bồi dưỡng kỹ năng số và thực hiện nghiêm QĐ 131-QĐ/TW, QĐ 144-QĐ/TW.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <p class="font-serif font-bold text-lg text-royal-900 mb-1">3. Đẩy mạnh chuyển đổi số</p>
+                    <p class="text-stone-600">Xây dựng CSDL thanh tra CAND (Điều 60), triển khai thanh tra trực tuyến/từ xa (Điều 19), số hóa đơn thư và nhật ký đoàn thanh tra.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <p class="font-serif font-bold text-lg text-royal-900 mb-1">4. Đổi mới phương thức &amp; Đôn đốc kết luận</p>
+                    <p class="text-stone-600">Tăng thanh tra đột xuất có trọng tâm; xử lý nghiêm việc chậm thực hiện kết luận thanh tra theo Thông tư 106/2025/TT-BCA.</p>
+                </div>
+            </div>
+
+            <!-- 2 Khung ảnh Mục 3.2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <figure class="zoomable-fig bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
+                    <div class="overflow-hidden aspect-video bg-royal-950">
+                        <img
+                            src="images/phoi-hop-lien-nganh.jpg"
+                            alt="Phối hợp liên ngành giữa Thanh tra Chính phủ và Bộ Công an"
+                            class="w-full h-full object-cover"
+                            data-caption="Phối hợp giữa Thanh tra Chính phủ và lực lượng Công an nhân dân"
+                            data-source="Nguồn: thanhtra.com.vn"
+                            onerror="applySvgFallback(this, 'Phối hợp liên ngành Thanh tra', 'thanhtra.com.vn', 'handshake')"
+                        >
+                    </div>
+                    <figcaption class="p-4 text-xs sm:text-sm">
+                        <p class="font-bold text-royal-900 mb-0.5">Phối hợp giữa Thanh tra Chính phủ và Bộ Công an</p>
+                        <p class="text-stone-500 italic text-xs">Nguồn dẫn: thanhtra.com.vn • Bấm vào ảnh để phóng to</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="zoomable-fig bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
+                    <div class="overflow-hidden aspect-video bg-royal-950">
+                        <img
+                            src="images/chuyen-doi-so.jpg"
+                            alt="Chuyển đổi số và ứng dụng công nghệ trong lực lượng CAND"
+                            class="w-full h-full object-cover"
+                            data-caption="Đẩy mạnh ứng dụng công nghệ thông tin và chuyển đổi số trong Thanh tra CAND"
+                            data-source="Nguồn: lyluanchinhtri.vn"
+                            onerror="applySvgFallback(this, 'Chuyển đổi số Thanh tra CAND', 'lyluanchinhtri.vn', 'cpu')"
+                        >
+                    </div>
+                    <figcaption class="p-4 text-xs sm:text-sm">
+                        <p class="font-bold text-royal-900 mb-0.5">Đẩy mạnh chuyển đổi số trong hoạt động thanh tra</p>
+                        <p class="text-stone-500 italic text-xs">Nguồn dẫn: lyluanchinhtri.vn • Bấm vào ảnh để phóng to</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- SƠ ĐỒ CƠ CHẾ PHỐI HỢP TƯƠNG TÁC -->
+    <section id="diagram" class="py-20 px-4 sm:px-6 bg-stone-900 text-white border-t border-gold-600/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <p class="text-gold-400 text-xs font-bold uppercase tracking-widest mb-2">Mô hình tương tác</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Sơ Đồ Cơ Chế Phối Hợp Kiểm Soát Quyền Lực</h2>
+                <p class="text-stone-400 mt-3 text-sm sm:text-base">Bấm vào từng cơ quan để xem chi tiết nội dung phối hợp, chia sẻ thông tin và tránh chồng chéo với Thanh tra CAND.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <div class="bg-obsidian/80 border border-stone-800 rounded-3xl p-6 sm:p-10 flex flex-col items-center justify-center min-h-[360px]">
+                        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-royal-800 to-royal-950 border-4 border-gold-400 flex flex-col items-center justify-center text-center p-3 shadow-2xl shadow-royal-900/60 mb-6">
+                            <i class="fa-solid fa-shield-halved text-3xl text-gold-400 mb-1"></i>
+                            <span class="font-serif font-bold text-sm sm:text-base leading-tight text-white">THANH TRA CAND</span>
+                            <span class="text-[11px] text-gold-300 mt-1">Hạt nhân trung tâm</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+                            <button data-org="ubkt" class="diagram-node active px-4 py-3 rounded-xl bg-stone-800 border border-gold-400 text-sm font-semibold text-gold-300 flex items-center gap-2 justify-center">
+                                <i class="fa-solid fa-circle-check"></i> Ủy ban Kiểm tra
+                            </button>
+                            <button data-org="kt" class="diagram-node px-4 py-3 rounded-xl bg-stone-800 border border-stone-700 text-sm font-semibold text-stone-200 hover:border-gold-400 flex items-center gap-2 justify-center">
+                                <i class="fa-solid fa-calculator"></i> Kiểm toán Nhà nước
+                            </button>
+                            <button data-org="vks" class="diagram-node px-4 py-3 rounded-xl bg-stone-800 border border-stone-700 text-sm font-semibold text-stone-200 hover:border-gold-400 flex items-center gap-2 justify-center">
+                                <i class="fa-solid fa-scale-balanced"></i> Tòa án / VKS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div id="diagram-info" class="bg-gradient-to-br from-royal-950 to-obsidian border border-gold-500/40 rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold-400 bg-gold-400/10 px-3 py-1 rounded-full mb-3">Nội dung phối hợp</span>
+                        <h3 id="org-title" class="font-serif text-2xl font-bold text-white mb-3">Ủy ban Kiểm tra Đảng</h3>
+                        <p id="org-desc" class="text-stone-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Phối hợp trao đổi thông tin về kế hoạch kiểm tra, giám sát, tránh chồng chéo về đối tượng và thời gian. Chuyển hồ sơ khi phát hiện dấu hiệu vi phạm của tổ chức đảng, đảng viên để xem xét thi hành kỷ luật đồng bộ với xử lý hành chính.
+                        </p>
+                        <div class="pt-4 border-t border-white/10 text-xs text-gold-300 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Mục tiêu: Kiểm soát quyền lực đồng bộ, phòng ngừa từ sớm, từ xa.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LỘ TRÌNH 2026–2030 (Interactive Stepper) -->
+    <section id="roadmap" class="py-20 px-4 sm:px-6 bg-cream border-t border-stone-200">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <p class="text-royal-800 text-xs font-bold uppercase tracking-widest mb-2">Timeline tương tác</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-royal-950">Lộ Trình Phát Triển Giai Đoạn 2026 – 2030</h2>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-8" id="roadmap-tabs">
+                <button data-step="0" class="roadmap-tab active p-3 sm:p-4 rounded-2xl border-2 border-royal-900 bg-royal-900 text-white text-center transition">
+                    <span class="block text-xs uppercase tracking-wider text-gold-300">Giai đoạn 1</span>
+                    <span class="font-serif font-bold text-base sm:text-xl">2026 – 2027</span>
+                </button>
+                <button data-step="1" class="roadmap-tab p-3 sm:p-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-700 hover:border-gold-500 text-center transition">
+                    <span class="block text-xs uppercase tracking-wider text-stone-500">Giai đoạn 2</span>
+                    <span class="font-serif font-bold text-base sm:text-xl">2027 – 2028</span>
+                </button>
+                <button data-step="2" class="roadmap-tab p-3 sm:p-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-700 hover:border-gold-500 text-center transition">
+                    <span class="block text-xs uppercase tracking-wider text-stone-500">Giai đoạn 3</span>
+                    <span class="font-serif font-bold text-base sm:text-xl">2028 – 2030</span>
+                </button>
+            </div>
+
+            <div id="roadmap-content" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-4 rounded-2xl bg-royal-900/5 border border-royal-900/10">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-royal-900 mb-2">Nhóm giải pháp trọng tâm</h4>
+                    <p id="rm-focus" class="font-serif font-bold text-lg text-stone-900">Hoàn thiện thể chế &amp; Kiện toàn tổ chức bộ máy</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-700 mb-2">Mục tiêu / Sản phẩm dự kiến</h4>
+                    <p id="rm-goal" class="text-sm text-stone-700 leading-relaxed">Ban hành các văn bản hướng dẫn Luật Thanh tra 2025; kiện toàn mô hình tổ chức Thanh tra Công an địa phương 2 cấp; lập thành tích chào mừng 60 năm Ngày truyền thống.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-stone-100 border border-stone-200">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Đơn vị chủ trì / Phối hợp</h4>
+                    <p id="rm-unit" class="text-sm text-stone-700 leading-relaxed">Thanh tra Bộ Công an chủ trì, phối hợp các Cục nghiệp vụ và Công an địa phương.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MỤC 3.3: LIÊN HỆ BẢN THÂN & KẾT LUẬN -->
+    <section id="sec-3-3" class="py-16 px-4 sm:px-6 bg-cream">
+        <div class="max-w-5xl mx-auto space-y-8">
+            <div class="rounded-3xl overflow-hidden shadow-lg border border-gold-400/50 bg-gradient-to-br from-royal-950 via-royal-900 to-stone-900 text-white p-6 sm:p-10">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400 mb-2">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    3.3. Liên hệ bản thân học viên Trường Đại học Cảnh sát nhân dân
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-4">Từ nhận thức truyền thống đến hành động thiết thực</h3>
+                <p class="text-stone-200 text-sm sm:text-base mb-6">
+                    Giữ gìn kỷ luật, kỷ cương và xây dựng lực lượng trong sạch, vững mạnh không phải là trách nhiệm riêng của cơ quan thanh tra mà bắt đầu từ ý thức tự giác của mỗi người học viên ngay khi còn ngồi trên ghế Nhà trường.
+                </p>
+
+                <div class="space-y-2.5" id="self-accordion">
+                    <div class="border border-white/15 rounded-xl overflow-hidden bg-white/5">
+                        <button class="acc-btn w-full text-left px-4 py-3 font-semibold text-sm flex justify-between items-center hover:bg-white/10 transition">
+                            <span>1. Thường xuyên tự soi, tự sửa, giữ vững phẩm chất đạo đức</span>
+                            <i class="fa-solid fa-plus text-gold-400 acc-icon"></i>
+                        </button>
+                        <div class="acc-body hidden px-4 pb-3 text-sm text-stone-300">
+                            Thực hiện chuẩn mực đạo đức cách mạng theo Quy định số 144-QĐ/TW; đấu tranh với chủ nghĩa cá nhân, bệnh thành tích, né tránh khuyết điểm; giữ gìn lối sống trung thực, khiêm tốn, đoàn kết.
+                        </div>
+                    </div>
+                    <div class="border border-white/15 rounded-xl overflow-hidden bg-white/5">
+                        <button class="acc-btn w-full text-left px-4 py-3 font-semibold text-sm flex justify-between items-center hover:bg-white/10 transition">
+                            <span>2. Thượng tôn pháp luật, trung thực và chấp hành nghiêm Điều lệnh</span>
+                            <i class="fa-solid fa-plus text-gold-400 acc-icon"></i>
+                        </button>
+                        <div class="acc-body hidden px-4 pb-3 text-sm text-stone-300">
+                            Chấp hành nghiêm Hiến pháp, pháp luật, Điều lệnh CAND và quy chế đào tạo. Trung thực trong học tập và nghiên cứu khoa học, bảo vệ bí mật nhà nước, không sao chép hay làm sai lệch số liệu.
+                        </div>
+                    </div>
+                    <div class="border border-white/15 rounded-xl overflow-hidden bg-white/5">
+                        <button class="acc-btn w-full text-left px-4 py-3 font-semibold text-sm flex justify-between items-center hover:bg-white/10 transition">
+                            <span>3. Chủ động học tập pháp luật &amp; rèn luyện kỹ năng công nghệ số</span>
+                            <i class="fa-solid fa-plus text-gold-400 acc-icon"></i>
+                        </button>
+                        <div class="acc-body hidden px-4 pb-3 text-sm text-stone-300">
+                            Tích cực cập nhật quy định mới về thanh tra, khiếu nại, tố cáo; rèn luyện kỹ năng quản lý tài liệu điện tử, bảo đảm an toàn thông tin và tham gia nghiên cứu khoa học.
+                        </div>
+                    </div>
+                    <div class="border border-white/15 rounded-xl overflow-hidden bg-white/5">
+                        <button class="acc-btn w-full text-left px-4 py-3 font-semibold text-sm flex justify-between items-center hover:bg-white/10 transition">
+                            <span>4. Phát huy trách nhiệm xây dựng tập thể dân chủ, đoàn kết, kỷ luật</span>
+                            <i class="fa-solid fa-plus text-gold-400 acc-icon"></i>
+                        </button>
+                        <div class="acc-body hidden px-4 pb-3 text-sm text-stone-300">
+                            Góp ý thẳng thắn, chân thành với đồng chí, đồng đội trên tinh thần xây dựng; nghiêm túc chấp hành và cung cấp thông tin trung thực khi có kiểm tra, giám sát.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-conclusion" class="scroll-mt-24 bg-white p-6 sm:p-8 rounded-2xl border-l-4 border-gold-500 shadow-sm">
+                <h3 class="font-serif text-2xl font-bold text-royal-900 mb-3">Kết luận Câu 3</h3>
+                <p class="text-stone-700 text-justify leading-relaxed">
+                    Trải qua 60 năm xây dựng, chiến đấu và trưởng thành (28/5/1967 – 28/5/2027), lực lượng Thanh tra CAND đã khẳng định vai trò then chốt trong kiểm soát quyền lực, giữ gìn kỷ luật, kỷ cương và phòng ngừa vi phạm. Biến nhận thức và niềm tự hào truyền thống thành hành động cụ thể chính là cách thiết thực nhất để mỗi cán bộ, chiến sĩ và học viên góp phần xây dựng lực lượng CAND thật sự trong sạch, vững mạnh, chính quy, tinh nhuệ, hiện đại.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GÓC TƯƠNG TÁC "NẾU BẠN LÀ THANH TRA VIÊN..." -->
+    <section id="scenario" class="py-20 px-4 sm:px-6 bg-gradient-to-b from-royal-950 to-obsidian text-white border-t border-gold-600/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Mô phỏng tình huống thực tế</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Nếu Bạn Là Thanh Tra Viên...</h2>
+                <p class="text-stone-400 mt-3 text-sm sm:text-base">Chọn cách xử lý trước 2 tình huống gắn với Quy định 131-QĐ/TW và Điều 19 Luật Thanh tra số 84/2025/QH15.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button data-sc="0" class="sc-tab active px-5 py-2.5 rounded-full text-sm font-semibold bg-gold-500 text-royal-950 transition">Tình huống 1: Quy định 131-QĐ/TW</button>
+                <button data-sc="1" class="sc-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-800 text-stone-300 border border-stone-700 hover:border-gold-400 transition">Tình huống 2: Điều 19 Luật Thanh tra 2025</button>
+            </div>
+
+            <div class="bg-stone-900/90 border border-gold-500/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <h3 id="sc-title" class="font-serif text-xl sm:text-2xl font-bold text-gold-300 mb-3"></h3>
+                <p id="sc-desc" class="text-stone-200 text-sm sm:text-base leading-relaxed mb-6 p-4 rounded-2xl bg-black/30 border border-white/10"></p>
+                <div id="sc-options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div id="sc-result" class="hidden mt-6 p-5 rounded-2xl border text-sm leading-relaxed"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. THƯ VIỆN SỐ TÀI LIỆU THAM KHẢO -->
+    <section id="library" class="py-20 px-4 sm:px-6 bg-white border-t border-stone-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <p class="text-gold-600 text-xs font-bold uppercase tracking-widest mb-2">Kho học liệu &amp; Văn bản trích dẫn</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-royal-950">Thư Viện Số Tài Liệu Tham Khảo</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base">Tìm kiếm và lọc nhanh các nghị quyết, quy định của Đảng, văn bản pháp luật, sách chuyên khảo và bài báo khoa học.</p>
+            </div>
+
+            <!-- Thanh tìm kiếm & Bộ lọc Tab -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+                <div class="flex flex-wrap gap-2 justify-center" id="lib-filters">
+                    <button data-cat="all" class="lib-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-royal-900 text-white transition">Tất cả</button>
+                    <button data-cat="law" class="lib-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Văn bản pháp luật &amp; Quy định Đảng</button>
+                    <button data-cat="book" class="lib-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Sách / Chuyên khảo</button>
+                    <button data-cat="article" class="lib-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Bài báo khoa học</button>
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                    <input type="text" id="lib-search" placeholder="Tìm kiếm (VD: 131, Luật 2025...)" class="w-full pl-10 pr-4 py-2 rounded-full border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+            </div>
+
+            <div id="lib-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 7. MINI-QUIZ 5 CÂU & TRÌNH TẠO HUY HIỆU / CHỨNG NHẬN ĐIỆN TỬ PNG -->
+    <section id="quiz" class="py-20 px-4 sm:px-6 bg-obsidian text-white border-t border-gold-600/30">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Thử thách tương tác</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Mini-Quiz &amp; Huy Hiệu Kỷ Niệm 60 Năm</h2>
+                <p class="text-stone-400 text-sm mt-2">Hoàn thành 5 câu hỏi trắc nghiệm để mở khóa <strong>Chứng nhận điện tử kỷ niệm 60 năm</strong> có tên bạn (tải ảnh PNG trực tiếp).</p>
+            </div>
+
+            <div id="quiz-box" class="bg-stone-900 border border-gold-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex justify-between items-center text-xs text-stone-400 mb-4">
+                    <span id="quiz-progress">Câu hỏi 1 / 5</span>
+                    <span id="quiz-score-badge" class="text-gold-400 font-bold">Điểm: 0</span>
+                </div>
+                <h3 id="quiz-question" class="font-serif text-xl font-bold text-white mb-6"></h3>
+                <div id="quiz-options" class="space-y-3"></div>
+                <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm"></div>
+                <div class="mt-6 flex justify-end">
+                    <button id="quiz-next" class="hidden px-6 py-2.5 rounded-xl bg-gold-500 text-royal-950 font-bold text-sm hover:bg-gold-400 transition">Câu tiếp theo →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-royal-950 text-stone-300 py-12 px-4 sm:px-6 border-t-4 border-gold-500">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+            <div>
+                <h4 class="font-serif text-xl font-bold text-gold-400 mb-2">60 NĂM THANH TRA CAND</h4>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                    Cổng thông tin &amp; Triển lãm số phục vụ Cuộc thi viết “Tìm hiểu 60 năm Ngày truyền thống của lực lượng Thanh tra Công an nhân dân (28/5/1967 – 28/5/2027)”.
+                </p>
+            </div>
+            <div class="text-center">
+                <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1">Đơn vị dự thi</p>
+                <p class="font-medium text-white text-sm">Học viện / Trường Đại học Cảnh sát nhân dân</p>
+                <p class="text-xs text-stone-400 mt-1">Theo Kế hoạch số 9597/KH-T02-CT</p>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-3">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-gold-500 hover:text-royal-950 text-xs font-semibold transition">
+                    <i class="fa-solid fa-arrow-up"></i> Quay về đầu trang
+                </button>
+                <p class="text-xs text-stone-500">© 2026–2027 • Thiết kế &amp; Biên soạn bởi Nhóm tác giả</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX PHÓNG TO ẢNH -->
+    <div id="lightbox" class="fixed inset-0 z-[90] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <button id="lb-close" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-royal-950 text-white flex items-center justify-center transition" aria-label="Đóng ảnh">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <div class="max-w-4xl w-full text-center">
+            <img id="lb-img" src="" alt="" class="max-h-[75vh] mx-auto rounded-2xl border-2 border-gold-500/50 shadow-2xl object-contain bg-royal-950">
+            <p id="lb-caption" class="text-white font-serif text-lg mt-4"></p>
+            <p id="lb-source" class="text-gold-400 text-xs italic mt-1"></p>
+        </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT TÀI LIỆU -->
+    <div id="doc-modal" class="fixed inset-0 z-[70] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gold-400/50">
+            <div class="bg-royal-950 text-white p-5 flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-cat" class="text-[11px] font-bold uppercase tracking-wider text-gold-400"></span>
+                    <h3 id="modal-title" class="font-serif text-xl font-bold mt-1"></h3>
+                </div>
+                <button id="modal-close" class="text-stone-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="modal-meta" class="text-xs font-semibold text-stone-500"></p>
+                <p id="modal-summary" class="text-sm text-stone-700 leading-relaxed"></p>
+                <div class="pt-4 border-t border-stone-100 flex justify-end gap-3">
+                    <button id="modal-close-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Đóng</button>
+                    <button id="modal-download-btn" class="px-4 py-2 rounded-xl text-sm font-bold bg-royal-900 text-gold-300 hover:bg-royal-800 inline-flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở / Lưu tài liệu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO (thay thế alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[80] hidden bg-royal-950 text-gold-300 border border-gold-500/50 px-4 py-3 rounded-xl shadow-2xl text-sm font-medium"></div>
+
+    <script>
+        // Hàm tạo SVG placeholder đẹp mắt (inline base64 data URI) cho thẻ <img> khi chưa có file ảnh local trong thư mục images/
+        function applySvgFallback(img, title, source, type) {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = 'true';
+
+            const iconPaths = {
+                badge: '<circle cx="400" cy="185" r="52" fill="#450a0a" stroke="#fbbf24" stroke-width="4"/><text x="400" y="199" text-anchor="middle" fill="#fbbf24" font-family="Georgia,serif" font-size="40" font-weight="bold">60</text>',
+                shield: '<path d="M400 132 L448 152 V198 C448 228 426 248 400 258 C374 248 352 228 352 198 V152 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="4"/><path d="M400 162 L408 184 L430 184 L412 198 L419 220 L400 206 L381 220 L388 198 L370 184 L392 184 Z" fill="#fbbf24"/>',
+                doc: '<rect x="358" y="138" width="84" height="106" rx="8" fill="#450a0a" stroke="#fbbf24" stroke-width="4"/><line x1="376" y1="168" x2="424" y2="168" stroke="#fcd34d" stroke-width="4"/><line x1="376" y1="190" x2="424" y2="190" stroke="#fcd34d" stroke-width="4"/><line x1="376" y1="212" x2="408" y2="212" stroke="#fcd34d" stroke-width="4"/>',
+                users: '<circle cx="382" cy="168" r="20" fill="#fbbf24"/><path d="M348 232 C348 206 416 206 416 232" fill="#fbbf24"/><circle cx="428" cy="174" r="14" fill="#d97706"/><path d="M406 232 C406 212 452 212 452 232" fill="#d97706"/>',
+                award: '<circle cx="400" cy="174" r="36" fill="#450a0a" stroke="#fbbf24" stroke-width="4"/><path d="M380 206 L372 248 L400 232 L428 248 L420 206" fill="#d97706"/>',
+                handshake: '<circle cx="372" cy="185" r="32" fill="none" stroke="#fbbf24" stroke-width="5"/><circle cx="428" cy="185" r="32" fill="none" stroke="#d97706" stroke-width="5"/><circle cx="400" cy="185" r="10" fill="#fcd34d"/>',
+                cpu: '<rect x="362" y="148" width="76" height="76" rx="10" fill="#450a0a" stroke="#fbbf24" stroke-width="4"/><rect x="384" y="170" width="32" height="32" rx="4" fill="#fbbf24"/><line x1="382" y1="132" x2="382" y2="148" stroke="#fcd34d" stroke-width="4"/><line x1="418" y1="132" x2="418" y2="148" stroke="#fcd34d" stroke-width="4"/><line x1="382" y1="224" x2="382" y2="240" stroke="#fcd34d" stroke-width="4"/><line x1="418" y1="224" x2="418" y2="240" stroke="#fcd34d" stroke-width="4"/>'
+            };
+
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#450a0a"/>
+                            <stop offset="50%" stop-color="#7f1d1d"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="450" fill="url(#bg)"/>
+                    <rect x="20" y="20" width="760" height="410" rx="16" fill="none" stroke="#d97706" stroke-width="2" stroke-opacity="0.6"/>
+                    <circle cx="400" cy="185" r="105" fill="none" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.35"/>
+                    ${iconPaths[type] || iconPaths.shield}
+                    <text x="400" y="305" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="26" font-weight="bold">${title}</text>
+                    <text x="400" y="342" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="15">Đường dẫn ảnh offline: ${img.getAttribute('src')}</text>
+                    <text x="400" y="376" text-anchor="middle" fill="#d6d3d1" font-family="sans-serif" font-size="14" font-style="italic">Nguồn dẫn: ${source}</text>
+                </svg>
+            `;
+            const encoded = btoa(unescape(encodeURIComponent(svg)));
+            img.src = 'data:image/svg+xml;base64,' + encoded;
+        }
+
+        // 1. Progress Bar & Mobile Menu
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('progress-bar').style.width = ((winScroll / height) * 100) + '%';
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // Điều chỉnh cỡ chữ bài đọc
+        let currentFontSize = 16;
+        document.getElementById('font-inc').addEventListener('click', () => {
+            if (currentFontSize < 22) {
+                currentFontSize += 2;
+                document.getElementById('article-content').style.setProperty('--reader-font-size', currentFontSize + 'px');
+            }
+        });
+        document.getElementById('font-dec').addEventListener('click', () => {
+            if (currentFontSize > 14) {
+                currentFontSize -= 2;
+                document.getElementById('article-content').style.setProperty('--reader-font-size', currentFontSize + 'px');
+            }
+        });
+
+        // 2. Animated Counters
+        document.querySelectorAll('.counter').forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            let count = 0;
+            const step = Math.max(1, Math.ceil(target / 35));
+            const update = () => {
+                count += step;
+                if (count < target) {
+                    counter.textContent = count;
+                    requestAnimationFrame(update);
+                } else {
+                    counter.textContent = target;
+                }
+            };
+            update();
+        });
+
+        // 3. Audio Storytelling (Web Speech API tiếng Việt)
+        const summarySpeech = "Chào mừng bạn đến với triển lãm số kỷ niệm 60 năm Ngày truyền thống lực lượng Thanh tra Công an nhân dân, 28 tháng 5 năm 1967, 28 tháng 5 năm 2027. Quán triệt tư tưởng Hồ Chí Minh: Thanh tra là tai mắt của trên, là người bạn của dưới. Bài dự thi Câu 3 tập trung phân tích thực tiễn công tác thanh tra trong bối cảnh tinh gọn bộ máy Công an địa phương 2 cấp, triển khai Luật Thanh tra số 84 năm 2025, Nghị định 273 năm 2025 và chuyển đổi số quốc gia. Từ đó đề xuất 4 nhóm giải pháp đồng bộ nhằm nâng cao hiệu lực kiểm soát quyền lực, phòng ngừa vi phạm từ sớm, từ xa và xây dựng lực lượng Công an nhân dân thật sự trong sạch, vững mạnh, chính quy, tinh nhuệ, hiện đại.";
+        const ttsPlay = document.getElementById('tts-play');
+        const ttsPause = document.getElementById('tts-pause');
+        const ttsStop = document.getElementById('tts-stop');
+        const ttsStatus = document.getElementById('tts-status');
+        const audioPulse = document.getElementById('audio-pulse');
+        let utterance = null;
+
+        if ('speechSynthesis' in window) {
+            ttsPlay.addEventListener('click', () => {
+                if (window.speechSynthesis.paused && utterance) {
+                    window.speechSynthesis.resume();
+                } else {
+                    window.speechSynthesis.cancel();
+                    utterance = new SpeechSynthesisUtterance(summarySpeech);
+                    utterance.lang = 'vi-VN';
+                    utterance.rate = 0.98;
+                    utterance.onend = () => {
+                        ttsStatus.textContent = 'Đã phát xong bản tóm tắt Câu 3.';
+                        ttsPause.classList.add('hidden');
+                        ttsStop.classList.add('hidden');
+                        audioPulse.classList.remove('animate-pulse');
+                    };
+                    window.speechSynthesis.speak(utterance);
+                }
+                ttsStatus.textContent = 'Đang thuyết minh tóm tắt Câu 3...';
+                ttsPause.classList.remove('hidden');
+                ttsStop.classList.remove('hidden');
+                audioPulse.classList.add('animate-pulse');
+            });
+
+            ttsPause.addEventListener('click', () => {
+                window.speechSynthesis.pause();
+                ttsStatus.textContent = 'Đã tạm dừng thuyết minh.';
+                audioPulse.classList.remove('animate-pulse');
+            });
+
+            ttsStop.addEventListener('click', () => {
+                window.speechSynthesis.cancel();
+                ttsStatus.textContent = 'Nghe tóm tắt Câu 3 (Giọng đọc AI tiếng Việt)';
+                ttsPause.classList.add('hidden');
+                ttsStop.classList.add('hidden');
+                audioPulse.classList.remove('animate-pulse');
+            });
+        } else {
+            ttsStatus.textContent = 'Trình duyệt không hỗ trợ giọng đọc tự động.';
+            ttsPlay.disabled = true;
+        }
+
+        // 4. Interactive Timeline
+        const timelineData = [
+            {
+                year: 'Mốc son lịch sử • 28/5/1967',
+                title: 'Thành lập Ban Thanh tra Bộ Công an',
+                desc: 'Ngày 28/5/1967 đánh dấu sự ra đời của Ban Thanh tra Bộ Công an – tiền thân của lực lượng Thanh tra CAND ngày nay. Quán triệt sâu sắc tư tưởng Hồ Chí Minh: “Thanh tra là tai mắt của trên, là người bạn của dưới”.',
+                icon: 'fa-flag'
+            },
+            {
+                year: 'Giai đoạn xây dựng & trưởng thành',
+                title: 'Củng cố tổ chức, mở rộng chức năng nhiệm vụ',
+                desc: 'Hệ thống Thanh tra CAND không ngừng được kiện toàn từ Bộ đến địa phương; thực hiện hiệu quả thanh tra hành chính, chuyên ngành, tiếp công dân, giải quyết KNTC và phòng, chống tham nhũng, tiêu cực.',
+                icon: 'fa-shield-halved'
+            },
+            {
+                year: 'Giai đoạn 2022 – 2024',
+                title: 'Kiểm soát quyền lực & xây dựng lực lượng',
+                desc: 'Triển khai Nghị quyết 12-NQ/TW (16/3/2022), Nghị quyết 18-NQ/TW, cùng Quy định 131-QĐ/TW (27/10/2023) và Quy định 144-QĐ/TW (09/5/2024) về chuẩn mực đạo đức cách mạng.',
+                icon: 'fa-scale-balanced'
+            },
+            {
+                year: 'Bước ngoặt thể chế • Năm 2025',
+                title: 'Hoàn thiện khung pháp lý mới & Chuyển đổi số',
+                desc: 'Ban hành Luật Thanh tra số 84/2025/QH15 (Điều 19, Điều 60), Nghị định 216/2025/NĐ-CP, Nghị định 273/2025/NĐ-CP (mô hình Công an 2 cấp) và Thông tư 106/2025/TT-BCA (17/11/2025).',
+                icon: 'fa-file-lines'
+            },
+            {
+                year: 'Dấu ấn 2026 – 2027',
+                title: 'Hướng tới kỷ niệm 60 năm Ngày truyền thống',
+                desc: 'Đẩy mạnh thi đua lập thành tích chào mừng 60 năm Ngày truyền thống lực lượng Thanh tra CAND (28/5/1967 – 28/5/2027) và hiện đại hóa công tác thanh tra trong kỷ nguyên số.',
+                icon: 'fa-award'
+            }
+        ];
+
+        const tlBtns = document.querySelectorAll('.timeline-btn');
+        tlBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tlBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-gold-500', 'text-royal-950', 'border-gold-400', 'shadow-lg');
+                    b.classList.add('bg-stone-800/80', 'text-stone-300', 'border-stone-700');
+                });
+                btn.classList.add('active', 'bg-gold-500', 'text-royal-950', 'border-gold-400', 'shadow-lg');
+                btn.classList.remove('bg-stone-800/80', 'text-stone-300', 'border-stone-700');
+
+                const d = timelineData[+btn.dataset.index];
+                document.getElementById('tl-year').textContent = d.year;
+                document.getElementById('tl-title').textContent = d.title;
+                document.getElementById('tl-desc').textContent = d.desc;
+                document.getElementById('tl-icon').className = 'fa-solid ' + d.icon;
+            });
+        });
+
+        // 5. Lightbox phóng to ảnh
+        const lightbox = document.getElementById('lightbox');
+        document.querySelectorAll('.zoomable-fig img').forEach(img => {
+            img.addEventListener('click', () => {
+                document.getElementById('lb-img').src = img.currentSrc || img.src;
+                document.getElementById('lb-caption').textContent = img.dataset.caption || img.alt;
+                document.getElementById('lb-source').textContent = img.dataset.source || '';
+                lightbox.classList.remove('hidden');
+            });
+        });
+        const closeLb = () => lightbox.classList.add('hidden');
+        document.getElementById('lb-close').addEventListener('click', closeLb);
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+
+        // 6. Expandable Context Cards & Accordion
+        document.querySelectorAll('.context-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.querySelector('.card-body').classList.toggle('hidden');
+                card.querySelector('.card-arrow').classList.toggle('rotate-180');
+            });
+        });
+
+        document.querySelectorAll('.acc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const body = btn.nextElementSibling;
+                const icon = btn.querySelector('.acc-icon');
+                body.classList.toggle('hidden');
+                icon.className = body.classList.contains('hidden') ? 'fa-solid fa-plus text-gold-400 acc-icon' : 'fa-solid fa-minus text-gold-400 acc-icon';
+            });
+        });
+
+        // 7. Thanh trượt so sánh Trước & Sau 2025
+        const compareSlider = document.getElementById('compare-slider');
+        const compareBefore = document.getElementById('compare-before');
+        const compareHandle = document.getElementById('compare-handle');
+        compareSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            compareBefore.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+            compareHandle.style.left = val + '%';
+        });
+
+        // 8. Sơ đồ cơ chế phối hợp
+        const orgData = {
+            ubkt: {
+                title: 'Ủy ban Kiểm tra Đảng',
+                desc: 'Phối hợp trao đổi thông tin về kế hoạch kiểm tra, giám sát, tránh chồng chéo về đối tượng và thời gian. Chuyển hồ sơ khi phát hiện dấu hiệu vi phạm của tổ chức đảng, đảng viên để xem xét thi hành kỷ luật đồng bộ với xử lý hành chính.'
+            },
+            kt: {
+                title: 'Kiểm toán Nhà nước',
+                desc: 'Chia sẻ kết quả kiểm toán, tài chính, tài sản công, đầu tư xây dựng cơ bản và đấu thầu; thống nhất xử lý các kiến nghị thu hồi tài sản, khắc phục sơ hở trong quản lý ngân sách.'
+            },
+            vks: {
+                title: 'Tòa án nhân dân & Viện kiểm sát nhân dân',
+                desc: 'Phối hợp chặt chẽ trong xử lý thông tin về dấu hiệu tội phạm phát hiện qua công tác thanh tra, giải quyết tố giác, tin báo về tội phạm và cung cấp hồ sơ, chứng cứ bảo đảm tính nghiêm minh của pháp luật.'
+            }
+        };
+
+        const orgBtns = document.querySelectorAll('.diagram-node');
+        orgBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                orgBtns.forEach(b => {
+                    b.classList.remove('active', 'border-gold-400', 'text-gold-300');
+                    b.classList.add('border-stone-700', 'text-stone-200');
+                });
+                btn.classList.add('active', 'border-gold-400', 'text-gold-300');
+                btn.classList.remove('border-stone-700', 'text-stone-200');
+                const info = orgData[btn.dataset.org];
+                document.getElementById('org-title').textContent = info.title;
+                document.getElementById('org-desc').textContent = info.desc;
+            });
+        });
+
+        // 9. Lộ trình 2026–2030 Stepper
+        const roadmapData = [
+            {
+                focus: 'Hoàn thiện thể chế & Kiện toàn tổ chức bộ máy',
+                goal: 'Ban hành các văn bản hướng dẫn Luật Thanh tra 2025; kiện toàn mô hình tổ chức Thanh tra Công an địa phương 2 cấp; lập thành tích chào mừng 60 năm Ngày truyền thống.',
+                unit: 'Thanh tra Bộ Công an chủ trì, phối hợp các Cục nghiệp vụ và Công an địa phương.'
+            },
+            {
+                focus: 'Đẩy mạnh Chuyển đổi số & Xây dựng CSDL thanh tra',
+                goal: 'Hoàn thành Cơ sở dữ liệu thanh tra CAND; vận hành phần mềm quản lý đơn thư, nhật ký thanh tra số; triển khai rộng rãi thanh tra từ xa dựa trên dữ liệu.',
+                unit: 'Thanh tra Bộ phối hợp với Cục Công nghệ thông tin, Cục Hành chính quản lý.'
+            },
+            {
+                focus: 'Hiện đại hóa phương thức & Nâng cao chất lượng cán bộ',
+                goal: 'Xây dựng đội ngũ cán bộ Thanh tra CAND chính quy, tinh nhuệ, hiện đại; quy trình thanh tra khép kín, minh bạch; thực hiện 100% kết luận thanh tra đúng thời hạn.',
+                unit: 'Thanh tra Bộ, Cục Tổ chức cán bộ, Học viện CAND và Công an các địa phương.'
+            }
+        ];
+
+        const rmTabs = document.querySelectorAll('.roadmap-tab');
+        rmTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                rmTabs.forEach(t => {
+                    t.classList.remove('active', 'border-royal-900', 'bg-royal-900', 'text-white');
+                    t.classList.add('border-stone-200', 'bg-white', 'text-stone-700');
+                    t.querySelector('span:first-child').classList.replace('text-gold-300', 'text-stone-500');
+                });
+                tab.classList.add('active', 'border-royal-900', 'bg-royal-900', 'text-white');
+                tab.classList.remove('border-stone-200', 'bg-white', 'text-stone-700');
+                tab.querySelector('span:first-child').classList.replace('text-stone-500', 'text-gold-300');
+
+                const d = roadmapData[+tab.dataset.step];
+                document.getElementById('rm-focus').textContent = d.focus;
+                document.getElementById('rm-goal').textContent = d.goal;
+                document.getElementById('rm-unit').textContent = d.unit;
+            });
+        });
+
+        // 10. Góc nhập vai "Nếu bạn là Thanh tra viên..."
+        const scenarios = [
+            {
+                title: 'Tình huống 1: Phát hiện dấu hiệu thiếu sót liên quan đến người quen (Quy định 131-QĐ/TW)',
+                desc: 'Trong quá trình thanh tra công tác quản lý tài sản công tại một đơn vị cơ sở, bạn phát hiện một số chứng từ chưa đúng quy trình. Cán bộ phụ trách lại là người quen lâu năm và nhắn riêng mong bạn “bỏ qua, nhắc nhở nội bộ”. Bạn sẽ xử lý thế nào?',
+                options: [
+                    {
+                        text: 'A. Bỏ qua theo đề nghị vì đây chỉ là thiếu sót nhỏ và giữ tình cảm đồng đội.',
+                        ok: false,
+                        feedback: 'Chưa phù hợp! Việc nể nang, né tránh vi phạm làm suy giảm kỷ luật, trái với nguyên tắc khách quan, công tâm và tinh thần phòng ngừa vi phạm từ sớm, từ xa của Quy định số 131-QĐ/TW ngày 27/10/2023 của Bộ Chính trị về kiểm soát quyền lực trong hoạt động thanh tra.'
+                    },
+                    {
+                        text: 'B. Ghi nhận khách quan vào hồ sơ, xác minh đúng quy định và báo cáo Trưởng đoàn thanh tra.',
+                        ok: true,
+                        feedback: 'Chính xác! Quyết định thể hiện bản lĩnh, sự liêm chính và công tâm. Theo Quy định 131-QĐ/TW và Quy định 144-QĐ/TW, cán bộ thanh tra phải tuân thủ pháp luật, không bị tác động bởi quan hệ cá nhân, giúp chấn chỉnh sớm để sai sót nhỏ không tích tụ thành vi phạm nghiêm trọng.'
+                    }
+                ]
+            },
+            {
+                title: 'Tình huống 2: Đơn vị ở xa chậm gửi hồ sơ giấy (Điều 19 Luật Thanh tra số 84/2025/QH15)',
+                desc: 'Đã gần hết thời hạn thực hiện kết luận thanh tra nhưng một đơn vị ở xa chưa báo cáo khắc phục, lấy lý do hồ sơ giấy lưu trữ phân tán. Bạn sẽ tham mưu phương án nào?',
+                options: [
+                    {
+                        text: 'A. Gia hạn vô thời hạn và chờ đơn vị tự gửi báo cáo giấy khi hoàn thành.',
+                        ok: false,
+                        feedback: 'Không nên! Cách làm này làm giảm hiệu lực thực tế của kết luận thanh tra và trái với tinh thần nâng cao trách nhiệm theo dõi, đôn đốc thực hiện kết luận thanh tra.'
+                    },
+                    {
+                        text: 'B. Áp dụng theo dõi trực tuyến/từ xa trên dữ liệu điện tử và đôn đốc theo đúng thời hạn quy định.',
+                        ok: true,
+                        feedback: 'Rất chuẩn xác! Căn cứ khoản 2 Điều 19 Luật Thanh tra số 84/2025/QH15 (thanh tra trực tuyến, từ xa dựa trên dữ liệu điện tử) và Thông tư số 106/2025/TT-BCA ngày 17/11/2025 về theo dõi, đôn đốc, kiểm tra việc thực hiện kết luận thanh tra.'
+                    }
+                ]
+            }
+        ];
+
+        let curSc = 0;
+        function renderScenario(idx) {
+            curSc = idx;
+            const s = scenarios[idx];
+            document.getElementById('sc-title').textContent = s.title;
+            document.getElementById('sc-desc').textContent = s.desc;
+            const res = document.getElementById('sc-result');
+            res.classList.add('hidden');
+            document.getElementById('sc-options').innerHTML = s.options.map((opt, i) => `
+                <button onclick="pickScenarioOption(${i})" class="p-4 rounded-2xl bg-stone-800 border border-stone-700 hover:border-gold-400 text-left text-sm text-stone-100 transition">${opt.text}</button>
+            `).join('');
+        }
+
+        window.pickScenarioOption = (i) => {
+            const opt = scenarios[curSc].options[i];
+            const res = document.getElementById('sc-result');
+            res.classList.remove('hidden', 'bg-emerald-900/40', 'border-emerald-500/50', 'text-emerald-100', 'bg-rose-900/40', 'border-rose-500/50', 'text-rose-100');
+            if (opt.ok) {
+                res.classList.add('bg-emerald-900/40', 'border-emerald-500/50', 'text-emerald-100');
+            } else {
+                res.classList.add('bg-rose-900/40', 'border-rose-500/50', 'text-rose-100');
+            }
+            res.textContent = opt.feedback;
+        };
+
+        document.querySelectorAll('.sc-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.sc-tab').forEach(t => {
+                    t.classList.remove('active', 'bg-gold-500', 'text-royal-950');
+                    t.classList.add('bg-stone-800', 'text-stone-300', 'border', 'border-stone-700');
+                });
+                tab.classList.add('active', 'bg-gold-500', 'text-royal-950');
+                tab.classList.remove('bg-stone-800', 'text-stone-300', 'border', 'border-stone-700');
+                renderScenario(+tab.dataset.sc);
+            });
+        });
+        renderScenario(0);
+
+        // 11. Thư viện số (Tìm kiếm & Lọc Tab)
+        const docs = [
+            { id: 1, cat: 'law', catLabel: 'Văn bản Đảng', title: 'Nghị quyết số 12-NQ/TW (16/3/2022)', meta: 'Bộ Chính trị • 2022', summary: 'Về đẩy mạnh xây dựng lực lượng Công an nhân dân thật sự trong sạch, vững mạnh, chính quy, tinh nhuệ, hiện đại, đáp ứng yêu cầu, nhiệm vụ trong tình hình mới.' },
+            { id: 2, cat: 'law', catLabel: 'Văn bản Đảng', title: 'Nghị quyết số 18-NQ/TW', meta: 'Ban Chấp hành Trung ương khóa XII', summary: 'Một số vấn đề về tiếp tục đổi mới, sắp xếp tổ chức bộ máy của hệ thống chính trị tinh gọn, hoạt động hiệu lực, hiệu quả.' },
+            { id: 3, cat: 'law', catLabel: 'Văn bản Đảng', title: 'Quy định số 131-QĐ/TW (27/10/2023)', meta: 'Bộ Chính trị • 2023', summary: 'Về kiểm soát quyền lực, phòng, chống tham nhũng, tiêu cực trong công tác kiểm tra, giám sát, thi hành kỷ luật đảng và trong hoạt động thanh tra, kiểm toán.' },
+            { id: 4, cat: 'law', catLabel: 'Văn bản Đảng', title: 'Quy định số 144-QĐ/TW (09/5/2024)', meta: 'Bộ Chính trị • 2024', summary: 'Quy định chuẩn mực đạo đức cách mạng của cán bộ, đảng viên trong giai đoạn mới – nền tảng rèn luyện liêm chính của cán bộ thanh tra.' },
+            { id: 5, cat: 'law', catLabel: 'Văn bản pháp luật', title: 'Luật Thanh tra số 84/2025/QH15', meta: 'Quốc hội • 2025', summary: 'Cơ sở pháp lý nền tảng cho hoạt động thanh tra hiện đại; nổi bật với Điều 19 (thanh tra trực tuyến, từ xa) và Điều 60 (Cơ sở dữ liệu thanh tra).' },
+            { id: 6, cat: 'law', catLabel: 'Văn bản pháp luật', title: 'Nghị định số 216/2025/NĐ-CP', meta: 'Chính phủ • 2025', summary: 'Quy định chi tiết một số điều và biện pháp thi hành Luật Thanh tra số 84/2025/QH15.' },
+            { id: 7, cat: 'law', catLabel: 'Văn bản pháp luật', title: 'Nghị định số 273/2025/NĐ-CP', meta: 'Chính phủ • 2025', summary: 'Quy định tổ chức và hoạt động thanh tra trong Công an nhân dân; Điều 6 quy định hệ thống cơ quan thanh tra chuyên trách.' },
+            { id: 8, cat: 'law', catLabel: 'Văn bản ngành', title: 'Thông tư số 106/2025/TT-BCA (17/11/2025)', meta: 'Bộ Công an • 2025', summary: 'Quy định về công tác theo dõi, đôn đốc, kiểm tra việc thực hiện kết luận thanh tra, nâng cao hiệu lực thực tế sau thanh tra.' },
+            { id: 9, cat: 'book', catLabel: 'Sách / Chuyên khảo', title: 'Lịch sử lực lượng Thanh tra CAND', meta: 'NXB Công an nhân dân', summary: 'Tài liệu hệ thống hóa quá trình gần 60 năm hình thành, chiến đấu và trưởng thành từ ngày thành lập Ban Thanh tra Bộ Công an (28/5/1967).' },
+            { id: 10, cat: 'article', catLabel: 'Bài báo khoa học', title: 'Đẩy mạnh chuyển đổi số trong Thanh tra CAND', meta: 'Tạp chí Công an nhân dân', summary: 'Phân tích yêu cầu xây dựng hạ tầng dữ liệu, số hóa hồ sơ và kỹ năng phân tích dữ liệu điện tử đối với đội ngũ thanh tra viên trong tình hình mới.' }
+        ];
+
+        let activeCat = 'all';
+        let searchQuery = '';
+
+        function renderLibrary() {
+            const grid = document.getElementById('lib-grid');
+            const filtered = docs.filter(d => {
+                const matchCat = activeCat === 'all' || d.cat === activeCat;
+                const matchText = (d.title + ' ' + d.summary + ' ' + d.meta).toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-stone-500">Không tìm thấy tài liệu phù hợp với từ khóa.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(d => `
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5 flex flex-col justify-between gold-glow transition">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${d.cat === 'law' ? 'bg-royal-900/10 text-royal-900' : d.cat === 'book' ? 'bg-amber-100 text-amber-800' : 'bg-stone-200 text-stone-700'} mb-3">${d.catLabel}</span>
+                        <h3 class="font-serif font-bold text-lg text-stone-900 leading-snug mb-1.5">${d.title}</h3>
+                        <p class="text-xs font-medium text-stone-500 mb-3">${d.meta}</p>
+                        <p class="text-sm text-stone-600 line-clamp-3">${d.summary}</p>
+                    </div>
+                    <button onclick="openDocModal(${d.id})" class="mt-5 w-full py-2 rounded-xl border border-royal-900/20 text-royal-900 font-semibold text-xs hover:bg-royal-900 hover:text-gold-300 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Xem chi tiết / Trích yếu
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.lib-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.lib-tab').forEach(t => {
+                    t.classList.remove('active', 'bg-royal-900', 'text-white');
+                    t.classList.add('bg-stone-100', 'text-stone-700');
+                });
+                tab.classList.add('active', 'bg-royal-900', 'text-white');
+                tab.classList.remove('bg-stone-100', 'text-stone-700');
+                activeCat = tab.dataset.cat;
+                renderLibrary();
+            });
+        });
+
+        document.getElementById('lib-search').addEventListener('input', e => {
+            searchQuery = e.target.value;
+            renderLibrary();
+        });
+
+        // Modal
+        const modal = document.getElementById('doc-modal');
+        window.openDocModal = (id) => {
+            const d = docs.find(x => x.id === id);
+            document.getElementById('modal-cat').textContent = d.catLabel;
+            document.getElementById('modal-title').textContent = d.title;
+            document.getElementById('modal-meta').textContent = d.meta;
+            document.getElementById('modal-summary').textContent = d.summary;
+            modal.classList.remove('hidden');
+        };
+        const closeModal = () => modal.classList.add('hidden');
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+        document.getElementById('modal-download-btn').addEventListener('click', () => {
+            const toast = document.getElementById('toast');
+            toast.textContent = 'Gợi ý: Bạn có thể gắn đường dẫn file PDF thực tế trong thư mục USB tại nút này!';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        });
+
+        renderLibrary();
+
+        // 12. Mini-Quiz 5 câu & Tạo Huy hiệu / Chứng nhận điện tử PNG bằng HTML5 Canvas
+        const quizData = [
+            {
+                q: 'Ban Thanh tra Bộ Công an – tiền thân của lực lượng Thanh tra CAND được thành lập vào ngày nào?',
+                options: ['19/8/1945', '28/5/1967', '16/3/2022', '28/5/1975'],
+                ans: 1,
+                exp: 'Ngày 28/5/1967 là Ngày truyền thống của lực lượng Thanh tra Công an nhân dân.'
+            },
+            {
+                q: 'Chủ tịch Hồ Chí Minh đã khái quát vai trò của công tác thanh tra là gì?',
+                options: ['“Tai mắt của trên, người bạn của dưới”', '“Thanh gươm và lá chắn”', '“Thức cho dân ngủ ngon”', '“Vì nước quên thân, vì dân phục vụ”'],
+                ans: 0,
+                exp: 'Tư tưởng Hồ Chí Minh khẳng định: “Thanh tra là tai mắt của trên, là người bạn của dưới”.'
+            },
+            {
+                q: 'Luật Thanh tra nào được ban hành năm 2025 quy định hình thức thanh tra trực tuyến, từ xa dựa trên dữ liệu điện tử?',
+                options: ['Luật số 11/2022/QH15', 'Luật số 84/2025/QH15', 'Luật số 55/2024/QH15', 'Luật số 90/2025/QH15'],
+                ans: 1,
+                exp: 'Khoản 2 Điều 19 Luật Thanh tra số 84/2025/QH15 quy định thanh tra trực tuyến, từ xa.'
+            },
+            {
+                q: 'Văn bản nào của Bộ Công an ngày 17/11/2025 quy định về theo dõi việc thực hiện kết luận thanh tra?',
+                options: ['Thông tư số 106/2025/TT-BCA', 'Nghị định 216/2025/NĐ-CP', 'Quy định 131-QĐ/TW', 'Nghị quyết 12-NQ/TW'],
+                ans: 0,
+                exp: 'Thông tư số 106/2025/TT-BCA ngày 17/11/2025 của Bộ Công an là cơ sở tăng cường hiệu lực sau thanh tra.'
+            },
+            {
+                q: 'Quy định số 144-QĐ/TW ngày 09/5/2024 của Bộ Chính trị quy định về nội dung gì?',
+                options: ['Mô hình Công an 2 cấp', 'Chuyển đổi số quốc gia', 'Chuẩn mực đạo đức cách mạng của cán bộ, đảng viên', 'Đấu thầu, mua sắm công'],
+                ans: 2,
+                exp: 'Quy định 144-QĐ/TW đặt ra chuẩn mực đạo đức cách mạng của cán bộ, đảng viên trong giai đoạn mới.'
+            }
+        ];
+
+        let qIdx = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            const box = document.getElementById('quiz-box');
+            if (qIdx >= quizData.length) {
+                box.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fa-solid fa-trophy text-5xl text-gold-400 mb-3"></i>
+                        <h3 class="font-serif text-3xl font-bold text-white mb-2">Chúc mừng bạn đã hoàn thành!</h3>
+                        <p class="text-stone-300 mb-6">Kết quả: <strong class="text-gold-400 text-xl">${score} / ${quizData.length}</strong> câu trả lời chính xác.</p>
+
+                        <div class="max-w-md mx-auto bg-black/30 border border-gold-500/30 rounded-2xl p-5 mb-6 text-left">
+                            <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-3 text-center">Tạo Huy hiệu điện tử kỷ niệm 60 năm</p>
+                            <div class="space-y-3">
+                                <input id="cert-name" type="text" placeholder="Nhập Họ và tên của bạn..." class="w-full px-4 py-2.5 rounded-xl bg-stone-800 border border-stone-600 text-white text-sm focus:outline-none focus:border-gold-400">
+                                <input id="cert-unit" type="text" placeholder="Đơn vị / Lớp / Trường (tùy chọn)..." class="w-full px-4 py-2.5 rounded-xl bg-stone-800 border border-stone-600 text-white text-sm focus:outline-none focus:border-gold-400">
+                                <button onclick="generateCertificate()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-royal-950 font-bold text-sm hover:from-gold-400 hover:to-gold-500 transition">
+                                    Xuất Chứng nhận điện tử
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="cert-preview-wrap" class="hidden flex-col items-center gap-4 mb-6">
+                            <canvas id="cert-canvas" width="900" height="560" class="w-full max-w-lg rounded-2xl border-2 border-gold-400 shadow-2xl"></canvas>
+                            <button onclick="downloadCertificate()" class="px-5 py-2.5 rounded-xl bg-royal-800 hover:bg-royal-700 text-gold-300 font-bold text-sm inline-flex items-center gap-2 transition">
+                                <i class="fa-solid fa-download"></i> Tải ảnh PNG
+                            </button>
+                        </div>
+
+                        <button onclick="resetQuiz()" class="px-6 py-2 rounded-xl border border-stone-600 text-stone-300 hover:text-white text-xs font-semibold transition">Làm lại Mini-Quiz</button>
+                    </div>
+                `;
+                return;
+            }
+            const cur = quizData[qIdx];
+            document.getElementById('quiz-progress').textContent = `Câu hỏi ${qIdx + 1} / ${quizData.length}`;
+            document.getElementById('quiz-score-badge').textContent = `Điểm: ${score}`;
+            document.getElementById('quiz-question').textContent = cur.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next').classList.add('hidden');
+
+            document.getElementById('quiz-options').innerHTML = cur.options.map((opt, i) => `
+                <button onclick="checkAns(${i}, this)" class="q-opt w-full text-left px-4 py-3 rounded-xl bg-stone-800 border border-stone-700 hover:border-gold-400 text-sm text-stone-200 transition">${opt}</button>
+            `).join('');
+        }
+
+        window.checkAns = (i, btn) => {
+            const cur = quizData[qIdx];
+            document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-900/40', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-900/40', 'border-rose-500/40', 'text-rose-200');
+            if (i === cur.ans) {
+                score++;
+                btn.classList.add('bg-emerald-800', 'border-emerald-400', 'text-white');
+                fb.classList.add('bg-emerald-900/40', 'border', 'border-emerald-500/40', 'text-emerald-200');
+                fb.textContent = 'Chính xác! ' + cur.exp;
+            } else {
+                btn.classList.add('bg-rose-800', 'border-rose-400', 'text-white');
+                fb.classList.add('bg-rose-900/40', 'border', 'border-rose-500/40', 'text-rose-200');
+                fb.textContent = 'Chưa đúng rồi. ' + cur.exp;
+            }
+            document.getElementById('quiz-score-badge').textContent = `Điểm: ${score}`;
+            document.getElementById('quiz-next').classList.remove('hidden');
+        };
+
+        document.getElementById('quiz-next').addEventListener('click', () => { qIdx++; loadQuiz(); });
+        window.resetQuiz = () => { qIdx = 0; score = 0; location.hash = '#quiz'; location.reload(); };
+        loadQuiz();
+
+        window.generateCertificate = () => {
+            const nameInput = (document.getElementById('cert-name').value || 'Học viên Công an nhân dân').trim();
+            const unitInput = (document.getElementById('cert-unit').value || 'Tham gia Triển lãm số 60 năm Thanh tra CAND').trim();
+            const wrap = document.getElementById('cert-preview-wrap');
+            const canvas = document.getElementById('cert-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 900, 560);
+            grad.addColorStop(0, '#450a0a');
+            grad.addColorStop(0.5, '#7f1d1d');
+            grad.addColorStop(1, '#1a0b0b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 900, 560);
+
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(20, 20, 860, 520);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(34, 34, 832, 492);
+
+            ctx.beginPath();
+            ctx.arc(450, 110, 46, 0, Math.PI * 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.stroke();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 34px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('60', 450, 122);
+
+            ctx.fillStyle = '#fcd34d';
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillText('CHỨNG NHẬN ĐIỆN TỬ • KỶ NIỆM 60 NĂM TRUYỀN THỐNG', 450, 195);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 32px Georgia, serif';
+            ctx.fillText('LỰC LƯỢNG THANH TRA CÔNG AN NHÂN DÂN', 450, 240);
+
+            ctx.fillStyle = '#e7e5e4';
+            ctx.font = '18px sans-serif';
+            ctx.fillText('Trân trọng ghi nhận đồng chí:', 450, 290);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 40px Georgia, serif';
+            ctx.fillText(nameInput.toUpperCase(), 450, 345);
+
+            ctx.fillStyle = '#d6d3d1';
+            ctx.font = 'italic 19px sans-serif';
+            ctx.fillText(unitInput, 450, 385);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '18px sans-serif';
+            ctx.fillText(`Đã hoàn thành thử thách kiến thức với số điểm: ${score} / ${quizData.length}`, 450, 435);
+
+            ctx.fillStyle = '#fcd34d';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('28/5/1967 – 28/5/2027 • “Thanh tra là tai mắt của trên, là người bạn của dưới”', 450, 490);
+
+            wrap.classList.remove('hidden');
+            wrap.classList.add('flex');
+        };
+
+        window.downloadCertificate = () => {
+            const canvas = document.getElementById('cert-canvas');
+            const link = document.createElement('a');
+            link.download = 'Huy-hieu-60-nam-Thanh-tra-CAND.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>
